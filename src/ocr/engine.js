@@ -45,7 +45,9 @@ export function transferredMegabytes() {
   const entries = performance.getEntriesByType('resource');
   let bytes = 0;
   for (const entry of entries) {
-    if (entry.transferSize) bytes += entry.transferSize;
+    // transferSize بيبقى صفر لما الملف ييجي من الكاش، فبنقع على decodedBodySize
+    // عشان الرقم يفضل هو حجم اللي اتحمّل فعلاً مش صفر.
+    bytes += entry.transferSize || entry.decodedBodySize || 0;
   }
   return Math.round((bytes / (1024 * 1024)) * 10) / 10;
 }
