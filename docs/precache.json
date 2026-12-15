@@ -1,0 +1,34 @@
+{
+  "build": "f86cfbfafb18",
+  "totalBytes": 7913968,
+  "files": [
+    {
+      "url": "/arabic-ocr/assets/index-BG138QBK.js",
+      "size": 184875
+    },
+    {
+      "url": "/arabic-ocr/assets/index-DRHu5d9h.css",
+      "size": 11547
+    },
+    {
+      "url": "/arabic-ocr/index.html",
+      "size": 1752
+    },
+    {
+      "url": "/arabic-ocr/tessdata/ara.traineddata.gz",
+      "size": 1673749
+    },
+    {
+      "url": "/arabic-ocr/tessdata/eng.traineddata.gz",
+      "size": 1976314
+    },
+    {
+      "url": "/arabic-ocr/tesseract/core/tesseract-core-simd-lstm.wasm.js",
+      "size": 3954569
+    },
+    {
+      "url": "/arabic-ocr/tesseract/worker.min.js",
+      "size": 111162
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 
 const BASE = '/arabic-ocr/';
-const DIST = path.resolve('dist');
+const DIST = path.resolve('docs');
 
 async function walk(dir, files = []) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
