@@ -1,0 +1,33 @@
+{
+  "name": "arabic-ocr",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "قارئ نصوص عربية من الصور بيشتغل بالكامل على الجهاز: مفيش رفع، مفيش سيرفر، وبيشتغل بدون نت بعد أول تحميل.",
+  "author": "Mariam Shebl <mariam230103201@sut.edu.eg>",
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "node scripts/ensure-kit.mjs",
+    "predev": "node scripts/ensure-kit.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/ensure-kit.mjs",
+    "build": "vite build && node scripts/build-sw.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "bench": "node bench/run.mjs && python3 bench/score.py"
+  },
+  "dependencies": {
+    "arabic-rtl-ui-kit": "github:Mariam899776/arabic-rtl-ui-kit",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tesseract.js": "6.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.17",
+    "@types/react-dom": "18.3.5",
+    "@vitejs/plugin-react": "4.3.4",
+    "typescript": "5.7.2",
+    "vite": "6.0.5",
+    "vitest": "2.1.8"
+  }
+}

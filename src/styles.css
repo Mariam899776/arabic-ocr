@@ -1,0 +1,592 @@
+/* ألوان الموقع: أسود وبرجاندي غامق. المتغيرات دي بتغذي مكوّنات المكتبة نفسها،
+   فالأزرار والحقول والنوافذ بتطلع بنفس الهوية من غير ما أعيد كتابة ستايلها. */
+:root {
+  color-scheme: dark;
+  --ink: #f4eff1;
+  --ink-soft: #b6a7ad;
+  --bg: #0b0a0c;
+  --surface: #14100f;
+  --surface-2: #191313;
+  --line: #2c2124;
+  --line-strong: #3d2c31;
+  --accent: #8a1c2b;
+  --accent-bright: #c23b50;
+  --accent-soft: #2a1418;
+  --ok: #4caf7d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: "Segoe UI", "Noto Naskh Arabic", "Cairo", "Tahoma", system-ui, sans-serif;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(138, 28, 43, 0.28), transparent 70%),
+    radial-gradient(700px 420px at 5% 0%, rgba(138, 28, 43, 0.12), transparent 65%);
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+.page.aru-root,
+.page {
+  --aru-bg: var(--surface);
+  --aru-surface: var(--surface-2);
+  --aru-border: var(--line);
+  --aru-border-strong: var(--line-strong);
+  --aru-text: var(--ink);
+  --aru-text-soft: var(--ink-soft);
+  --aru-accent: var(--accent-bright);
+  --aru-accent-soft: var(--accent-soft);
+  --aru-accent-contrast: #ffffff;
+  --aru-radius: 12px;
+  --aru-font: "Segoe UI", "Noto Naskh Arabic", "Cairo", "Tahoma", system-ui, sans-serif;
+  color: var(--ink);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+  min-height: 100vh;
+}
+
+/* ---------- الهيدر ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0 10px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.brand svg {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.link {
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--ink);
+  background: rgba(138, 28, 43, 0.22);
+  outline: none;
+}
+
+/* ---------- المقدمة ---------- */
+.hero {
+  padding: 34px 0 26px;
+  max-width: 780px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-bright);
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.lede {
+  margin: 0 0 20px;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.95;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chips li {
+  font-size: 0.84rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(20, 16, 15, 0.8);
+  color: var(--ink-soft);
+}
+
+/* ---------- المساحة الرئيسية ---------- */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+@media (max-width: 940px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stage-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 18px;
+}
+
+@media (max-width: 940px) {
+  .stage-column {
+    position: static;
+  }
+}
+
+/* ---------- منطقة السحب ---------- */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  min-height: 340px;
+  padding: 32px 24px;
+  border: 2px dashed var(--line-strong);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(25, 19, 19, 0.9), rgba(11, 10, 12, 0.9));
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.dropzone:hover,
+.dropzone.is-dragging {
+  border-color: var(--accent-bright);
+  background: linear-gradient(180deg, rgba(42, 20, 24, 0.9), rgba(11, 10, 12, 0.9));
+}
+
+.dropzone input {
+  display: none;
+}
+
+.dropzone-icon {
+  width: 54px;
+  height: 54px;
+  color: var(--accent-bright);
+}
+
+.dropzone strong {
+  font-size: 1.05rem;
+}
+
+.dropzone span {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  max-width: 38ch;
+  line-height: 1.7;
+}
+
+/* ---------- الصورة والمستطيلات ---------- */
+.stage {
+  margin: 0;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 10px;
+  overflow: hidden;
+}
+
+.stage-frame {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #070608;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 220px;
+}
+
+.stage-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 68vh;
+  width: auto;
+  height: auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.overlay .box rect {
+  fill: rgba(138, 28, 43, 0.14);
+  stroke: rgba(194, 59, 80, 0.85);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  pointer-events: all;
+  cursor: crosshair;
+  transition: fill 0.12s;
+}
+
+.overlay .box text {
+  fill: #ffd9dd;
+  paint-order: stroke;
+  stroke: rgba(7, 6, 8, 0.9);
+  stroke-width: 3px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.overlay .box.is-active rect {
+  fill: rgba(194, 59, 80, 0.34);
+  stroke: #ff9aa8;
+  stroke-width: 2.2;
+}
+
+.stage-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.file-name {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface);
+  height: 34px;
+  display: flex;
+  align-items: center;
+}
+
+.progress-bar {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, rgba(138, 28, 43, 0.75), rgba(194, 59, 80, 0.75));
+  transition: width 0.25s;
+}
+
+.progress span {
+  position: relative;
+  padding-inline-start: 14px;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.error {
+  color: #ffb4b4;
+  background: rgba(179, 38, 30, 0.14);
+  border: 1px solid rgba(179, 38, 30, 0.5);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- اللوحة اليمنى ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.switch input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-bright);
+}
+
+.result-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.result-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.meta {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+}
+
+.result-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.output {
+  margin: 0;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "Segoe UI", "Noto Naskh Arabic", "Cairo", Tahoma, sans-serif;
+  font-size: 1.02rem;
+  line-height: 2.05;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.lines-title {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.lines li + li {
+  border-top: 1px solid var(--line);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.line:hover,
+.line.is-active {
+  background: rgba(138, 28, 43, 0.24);
+}
+
+.line-index {
+  color: var(--accent-bright);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.line-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-conf {
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  text-align: end;
+}
+
+.empty {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+.raw {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: rgba(25, 19, 19, 0.6);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.raw pre {
+  white-space: pre-wrap;
+  color: var(--ink);
+  font-size: 0.85rem;
+}
+
+/* ---------- كارت الخصوصية ---------- */
+.privacy-card {
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 18px;
+  background:
+    linear-gradient(180deg, rgba(42, 20, 24, 0.55), rgba(20, 16, 15, 0.9));
+}
+
+.privacy-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.privacy-card ul {
+  margin: 0 0 16px;
+  padding-inline-start: 18px;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.9;
+}
+
+.privacy-card strong {
+  color: var(--ink);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.metrics div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(11, 10, 12, 0.7);
+  border: 1px solid var(--line);
+}
+
+.metrics dt {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.metrics dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* ---------- الفوتر والنوافذ ---------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.footer a {
+  color: var(--accent-bright);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.how {
+  margin: 0;
+  padding-inline-start: 20px;
+  line-height: 1.95;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.how code {
+  background: rgba(138, 28, 43, 0.22);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.85em;
+  color: var(--ink);
+}
