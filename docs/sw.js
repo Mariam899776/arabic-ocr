@@ -1,9 +1,9 @@
 // مولّد تلقائيًا من scripts/build-sw.mjs — ماتعدّلش بإيدك.
-const CACHE = 'nass-cce293556327';
+const CACHE = 'nass-53538c92bc8b';
 const BASE = '/arabic-ocr/';
 const ASSETS = [
-  "/arabic-ocr/assets/index-CU5sorhT.js",
-  "/arabic-ocr/assets/index-DRHu5d9h.css",
+  "/arabic-ocr/assets/index-BTelI_HN.js",
+  "/arabic-ocr/assets/index-DouTGx72.css",
   "/arabic-ocr/index.html",
   "/arabic-ocr/tessdata/ara.traineddata.gz",
   "/arabic-ocr/tessdata/eng.traineddata.gz",
